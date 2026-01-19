@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 10th Month Anniversary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            font-family: 'Mitr', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+        }
+        .heart {
+            position: absolute;
+            color: #ff80ab;
+            animation: float 4s usage-in infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        #photoModal {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+        .modal-visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center relative">
+
+    <audio id="bgMusic" loop>
+        <source src="GAVIN.D - A ROCKET TO THE MOONOfficial MV.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="heart-container"></div>
+
+    <div class="glass p-8 md:p-12 shadow-2xl text-center max-w-sm mx-4 z-10 relative">
+        <h1 class="text-4xl md:text-5xl font-bold text-pink-500 mb-4" style="font-family: 'Pacifico', cursive;">
+            Happy 10 Months!
+        </h1>
+        
+        <div class="text-gray-700 space-y-4">
+            <p class="text-lg font-medium">ถึง **[ เบบี้อ้วนน ]** 🐷</p>
+            <p class="leading-relaxed">
+                ขอบคุณนะที่อยู่ด้วยกันมาตลอด 10 เดือน <br>
+                ทุกวันมีความหมายและมีความสุขมากๆ เลย
+            </p>
+            
+            <div class="py-2">
+                <span class="text-5xl animate-pulse inline-block">❤️</span>
+            </div>
+
+            <p class="text-pink-600 font-medium italic">
+                "รักมากขึ้นทุกวัน และจะรักแบบนี้ไปนานๆ"
+            </p>
+        </div>
+
+        <button onclick="openModal()" class="mt-8 bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white font-bold px-8 py-3 rounded-full transition duration-300 shadow-lg transform hover:scale-105">
+            กดเพื่อรับความรัก 🎁
+        </button>
+    </div>
+
+    <div id="photoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm modal-hidden p-4">
+        <div class="relative bg-white p-3 rounded-2xl shadow-2xl max-w-sm w-full">
+            
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-white text-4xl hover:text-pink-200 transition duration-200">
+                &times;
+            </button>
+            
+            <div class="rounded-xl overflow-hidden shadow-inner border-2 border-pink-100">
+                <img src="IMG_4973.jpg" 
+                     alt="Our Memory" 
+                     class="w-full h-auto object-cover">
+            </div>
+
+            <div class="mt-4 text-center pb-2">
+                <p class="text-pink-500 font-bold text-xl font-['Pacifico']">Love You Babe!</p>
+                <p class="text-gray-500 text-sm mt-1">รูปนี้คือความทรงจำดีๆ ของเรานะ</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const modal = document.getElementById('photoModal');
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 300);
+
+        function openModal() {
+            // เล่นเพลง
+            music.play().catch(e => console.log("Audio play blocked"));
+
+            // แสดง Modal
+            modal.classList.remove('modal-hidden');
+            modal.classList.add('modal-visible');
+
+            // ฉลองด้วยหัวใจเยอะๆ
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('modal-visible');
+            modal.classList.add('modal-hidden');
+            // ถ้าอยากให้ปิด Modal แล้วเพลงหยุด ให้เอาคอมเมนต์ออกด้านล่างนี้ครับ
+            // music.pause(); 
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
